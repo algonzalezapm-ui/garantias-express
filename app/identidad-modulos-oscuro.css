@@ -845,3 +845,5 @@ body,button,input,select,textarea{font-family:"Montserrat",Inter,ui-sans-serif,s
 /* Colores fijos que viven en el TSX y no en el CSS: la palomita del paso completado (sobre fondo cian) y un mensaje de error en línea. */
 .step-node.done .step-dot svg{stroke:#0a1b3d}
 small[style*="b3261e"]{color:#ff94a1 !important}
+/* Diagnóstico: opción Procede bloqueada cuando la inspección visual quedó incompleta. */
+.diagnosis-options>button:disabled{opacity:.55;cursor:not-allowed;border-style:dashed}
