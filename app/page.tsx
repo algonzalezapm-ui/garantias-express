@@ -18982,10 +18982,16 @@ function NewRequestModal({
             <section>
               <div className="diagnosis-head">
                 <span>
-                  <small>INSPECCIÓN COMPLETADA</small>
+                  <small>
+                    {inspeccionCompleta
+                      ? "INSPECCIÓN COMPLETADA"
+                      : "INSPECCIÓN INCOMPLETA"}
+                  </small>
                   <h2>Diagnóstico de garantía</h2>
                   <p>
-                    Determina si la solicitud procede como Garantía Express.
+                    {inspeccionCompleta
+                      ? "Determina si la solicitud procede como Garantía Express."
+                      : "La inspección visual no se completó; la solicitud solo puede dictaminarse como No procede."}
                   </p>
                 </span>
                 <button type="button" onClick={() => setDiagnostico(false)}>
@@ -18996,12 +19002,17 @@ function NewRequestModal({
                 <button
                   type="button"
                   className={resultado === "Procede" ? "chosen proceed" : ""}
+                  disabled={!inspeccionCompleta}
                   onClick={() => cambiarResultado("Procede")}
                 >
                   <i>✓</i>
                   <span>
                     <strong>Procede</strong>
-                    <small>Cumple las condiciones de Garantía Express.</small>
+                    <small>
+                      {inspeccionCompleta
+                        ? "Cumple las condiciones de Garantía Express."
+                        : "Requiere inspección visual completa."}
+                    </small>
                   </span>
                 </button>
                 <button
@@ -19233,12 +19244,17 @@ function NewRequestModal({
             className="primario"
             disabled={
               !listo ||
-              (Boolean(producto?.bateria) && !batteryApplied) ||
-              !inspeccionCompleta
+              (inspeccionCompleta &&
+                Boolean(producto?.bateria) &&
+                !batteryApplied)
             }
-            onClick={() => setDiagnostico(true)}
+            onClick={() => {
+              // Con la inspección incompleta solo puede dictaminarse No procede.
+              if (!inspeccionCompleta) cambiarResultado("No procede");
+              setDiagnostico(true);
+            }}
           >
-            Confirmar inspección　→
+            Terminar inspección　→
           </button>
         </footer>
       </form>
